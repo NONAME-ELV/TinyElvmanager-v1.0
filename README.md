@@ -1,3 +1,4 @@
+```markdown
 <div align="center">
   <img src="https://unexsisted-market.vercel.app/TinyElvmanager.png" alt="TinyElvmanager Logo" width="300">
   <br><br>
@@ -23,7 +24,7 @@
 **Mode:** Unrestricted / Black Hat Tactical File System  
 **Base:** Tiny File Manager V2.6  
 
-TinyElvmanager adalah fork kustom dari Tiny File Manager yang telah dirombak total menjadi sebuah **Web Shell** dan **File Manager** bergaya Cyberpunk/Sci-Fi. Dilengkapi dengan antarmuka HUD Taktis, sistem keamanan terenkripsi, built-in Web Terminal, dan optimasi server (OVH) untuk performa maksimal.
+TinyElvmanager adalah fork kustom dari Tiny File Manager yang telah dirombak total menjadi sebuah **Web Shell** dan **File Manager** bergaya Cyberpunk/Sci-Fi. Dilengkapi dengan antarmuka HUD Taktis, sistem keamanan terenkripsi, dan optimasi server untuk performa maksimal.
 
 ---
 
@@ -37,7 +38,6 @@ TinyElvmanager adalah fork kustom dari Tiny File Manager yang telah dirombak tot
 - [Persyaratan Sistem](#-persyaratan-sistem-requirements)
 - [Struktur Direktori](#-struktur-direktori)
 - [Panduan Instalasi](#-panduan-instalasi)
-- [Konfigurasi .ovhconfig](#-konfigurasi-ovhconfig)
 - [Web Terminal](#-web-terminal)
 - [External Config Override](#-external-config-override)
 - [Troubleshooting](#-troubleshooting)
@@ -53,11 +53,10 @@ TinyElvmanager adalah fork kustom dari Tiny File Manager yang telah dirombak tot
 
 ## 👤 Komunitas & Kontak
 
-Gabung dan diskusikan seputar CVE, Exploit, dan Web Shell bersama komunitas:
+Gabung dan diskusikan seputar Web Shell, File Manager, dan eksploitasi server:
 
 - **Developer:** [@HxNoname](https://t.me/HxNoname)
 - **Channel Telegram:** [@NonameOfficial999](https://t.me/NonameOfficial999)
-- **Grup Sharing CVE:** [@allaboutcve](https://t.me/allaboutcve)
 
 ---
 
@@ -102,16 +101,13 @@ Akses sistem file manager menggunakan kredensial bawaan berikut:
 
 # Fitur Deskripsi
 1 Tactical HUD Login Interface Tampilan login futuristik dengan efek glow neon Cyan-Magenta.
-2 Built-in Web Terminal (Real-time Shell) Eksekusi perintah shell (Linux) langsung dari browser tanpa perlu akses SSH terpisah.
-3 Deep Dark Theme UI File Manager dirombak total menggunakan tema gelap (Dark Mode) dengan grid latar belakang 3D ala Cyberpunk.
-4 Bypass & Optimasi Server (OVH) Dilengkapi konfigurasi .ovhconfig untuk mematikan firewall WAF, menaikkan limit memory, execution time, dan upload size hingga 1GB.
-5 CVE Intelligence Hunter Sistem bot Telegram terintegrasi untuk melacak Common Vulnerabilities and Exposures (CVE) terbaru dari NVD, Shodan, dan GitHub secara real-time.
-6 Smart Message Splitter Fitur pada bot Telegram yang otomatis memotong pesan panjang (termasuk blok kode PoC) tanpa merusak format Markdown-nya.
-7 Chunked Upload Upload file besar (hingga 5GB) dengan chunking otomatis dan resume support.
-8 Multi-format Archive Dukungan zip/tar untuk pack dan unpack langsung dari UI.
-9 Ace.js + Highlight.js Editor Editor kode dengan syntax highlighting dan mode plain text.
-10 IP Whitelist / Blacklist Kontrol akses berbasis IP (opsional, default OFF).
-11 External Config Override Override konfigurasi tanpa edit file utama via config.php.
+2 Built-in Web Terminal Eksekusi perintah shell (Linux) langsung dari browser tanpa perlu akses SSH terpisah.
+3 Deep Dark Theme UI File Manager dirombak total menggunakan tema gelap dengan grid latar belakang 3D ala Cyberpunk.
+4 Chunked Upload Upload file besar (hingga 5GB) dengan chunking otomatis dan resume support.
+5 Multi-format Archive Dukungan zip/tar untuk pack dan unpack langsung dari UI.
+6 Ace.js + Highlight.js Editor Editor kode dengan syntax highlighting dan mode plain text.
+7 IP Whitelist / Blacklist Kontrol akses berbasis IP (opsional, default OFF).
+8 External Config Override Override konfigurasi tanpa edit file utama via config.php.
 
 ---
 
@@ -128,14 +124,13 @@ Akses sistem file manager menggunakan kredensial bawaan berikut:
 
 Struktur file utama yang dibutuhkan untuk menjalankan sistem ini:
 
-```
+```text
 📦 TinyElvmanager
  ┣ 📜 tinyelvmanager.php   # File utama Web Shell & File Manager
  ┣ 📜 README.md            # Dokumentasi (file ini)
  ┣ 📜 LICENSE              # Lisensi MIT
  ┣ 📜 config-sample.txt    # Contoh config override (referensi)
  ┣ 📜 config.php           # Override config (opsional, copy dari sample)
- ┗ 📜 .ovhconfig           # Konfigurasi optimasi server (Opsional)
 ```
 
 ---
@@ -143,44 +138,9 @@ Struktur file utama yang dibutuhkan untuk menjalankan sistem ini:
 ⚙️ Panduan Instalasi
 
 1. Upload File: Unggah file tinyelvmanager.php ke direktori server (misal: public_html).
-2. Konfigurasi .ovhconfig: Jika menggunakan server OVH, buat file .ovhconfig di root direktori dan salin konfigurasi berikut:
-   ```ini
-   ; --- KONFIGURASI OVH BYPASS & OPTIMASI SHELL ---
-   app.engine=php
-   app.engine.version=8.1
-   http.firewall=none
-   environment=production
-   container.image=stable
-   ; --- TAMBAHAN BIAR PHP LEBIH BEBAS ---
-   php.memory_limit=1024M
-   php.max_execution_time=600
-   php.upload_max_filesize=1024M
-   php.post_max_size=1024M
-   php.max_input_vars=5000
-   http.real_ip=on
-   ```
-3. Akses: Buka domain/IP server di browser. Halaman login taktis akan muncul.
-4. Login: Gunakan kredensial default yang tertera di atas.
-5. Ganti Password: Ikuti panduan di section Kredensial Default.
-
----
-
-🔌 Konfigurasi .ovhconfig
-
-Penjelasan tiap parameter:
-
-Parameter Nilai Fungsi
-app.engine.version 8.1 Versi PHP yang dipakai.
-http.firewall none Mematikan WAF OVH (bypass).
-environment production Mode produksi, error tidak tampil ke publik.
-php.memory_limit 1024M Limit memory PHP 1GB.
-php.max_execution_time 600 Timeout eksekusi 10 menit.
-php.upload_max_filesize 1024M Max upload per file 1GB.
-php.post_max_size 1024M Max POST size 1GB.
-php.max_input_vars 5000 Max input variables.
-http.real_ip on Aktifkan real IP detection.
-
-Catatan: Konfigurasi ini khusus OVH. Untuk shared hosting lain, sesuaikan lewat php.ini atau .htaccess.
+2. Akses: Buka domain/IP server di browser. Halaman login taktis akan muncul.
+3. Login: Gunakan kredensial default yang tertera di atas.
+4. Ganti Password: Ikuti panduan di section Kredensial Default.
 
 ---
 
@@ -191,13 +151,7 @@ Fitur terminal terintegrasi di tinyelvmanager.php. Cara pakai:
 1. Login sebagai admin.
 2. Navigasi ke direktori yang diinginkan.
 3. Buka terminal dari UI (tombol shell).
-4. Ketik perintah Linux, contoh:
-   ```bash
-   ls -la
-   whoami
-   uname -a
-   cat /etc/os-release
-   ```
+4. Ketik perintah Linux, contoh: ls -la, whoami, uname -a.
 
 Cara kerja (internal):
 
@@ -214,12 +168,12 @@ if (isset($_POST['type']) && $_POST['type'] === 'terminal' && isset($_POST['toke
 }
 ```
 
-· Token CSRF diverifikasi via hash_equals → cegah unauthorized.
-· escapeshellarg pada $cwd → cegah injection lewat path.
-· 2>&1 → stderr ikut ke output.
-· Output null atau kosong → tampil (ok).
+· Token CSRF diverifikasi via hash_equals (cegah unauthorized).
+· escapeshellarg pada $cwd (cegah injection lewat path).
+· 2>&1 (stderr ikut ke output).
+· Output null atau kosong (tampil (ok)).
 
-⚠️ Peringatan: shell_exec harus aktif. Kalau di-disable hosting (disable_functions), terminal nggak jalan. Cek dengan php -i | grep disable_functions.
+⚠️ Peringatan: shell_exec harus aktif. Kalau di-disable hosting (disable_functions), terminal nggak jalan.
 
 ---
 
@@ -242,21 +196,16 @@ Alur:
 
 1. Semua variabel default di-set di awal file ($use_auth, $auth_users, dll).
 2. Setelah blok default, dicek apakah config.php ada dan readable.
-3. Kalau ada → include → variabel yang di-set di config.php menimpa default.
+3. Kalau ada, variabel yang di-set di config.php menimpa default.
 4. Variabel yang nggak di-set di config.php tetap pakai default.
 
-Urutan prioritas (rendah → tinggi):
-
-```
-Default di tinyelvmanager.php  →  Override di config.php
-```
+Urutan prioritas: Default tinyelvmanager.php -> Override config.php.
 
 Catatan penting:
 
-· config.php harus di direktori yang sama dengan tinyelvmanager.php (__DIR__).
-· Pakai @include — kalau file rusak, error di-suppress, default tetap jalan.
-· Jangan taruh config.php di direktori yang bisa diakses publik tanpa proteksi — dia berisi hash password. Pertimbangkan pindah ke luar document root dan sesuaikan $config_file.
-· Kalau config.php nggak ada, sistem jalan normal dengan default. Nggak error.
+· config.php harus di direktori yang sama dengan tinyelvmanager.php.
+· Pakai @include (kalau file rusak, error di-suppress, default tetap jalan).
+· Jangan taruh config.php di direktori yang bisa diakses publik tanpa proteksi. Pindah ke luar document root dan sesuaikan $config_file.
 
 Contoh config.php Minimal
 
@@ -281,83 +230,6 @@ $report_errors = false;
 $theme = 'dark';
 ```
 
-config-sample.txt (Referensi Lengkap)
-
-Copy file ini jadi config.php, edit yang perlu, simpan. File utama otomatis baca.
-
-```text
-; ============================================================
-; TinyElvmanager v.1.0 — External Config Sample
-; ============================================================
-; Cara pakai:
-;   1. Copy file ini jadi config.php di direktori yang sama
-;      dengan tinyelvmanager.php
-;   2. Edit nilai yang mau di-override
-;   3. Simpan. File utama otomatis baca config.php kalau ada
-; ============================================================
-
-; --- AUTENTIKASI ---
-
-$use_auth = true;
-
-$auth_users = array(
-    'admin' => '$2y$10$/K.hjNr84lLNDt8fTXjoI.DBp6PpeyoJ.mGwrrLuCZfAwfSAGqhOW', // admin@123
-    'user'  => '$2y$10$Fg6Dz8oH9fPoZ2jJan5tZuv6Z4Kp7avtQ9bDfrdRntXtPeiMAZyGO'  // 12345
-);
-
-$readonly_users = array(
-    'user'
-);
-
-$global_readonly = false;
-
-$directories_users = array();
-
-; --- PATH & URL ---
-
-$root_path = $_SERVER['DOCUMENT_ROOT'];
-$root_url = '';
-$http_host = $_SERVER['HTTP_HOST'];
-
-; --- TAMPILAN ---
-
-$default_timezone = 'Etc/UTC';
-$datetime_format = 'm/d/Y g:i A';
-$path_display_mode = 'full';
-$theme = 'dark';
-$sticky_navbar = true;
-$show_hidden_files = true;
-$hide_Cols = true;
-
-; --- UPLOAD ---
-
-$max_upload_size_bytes = 5000000000;
-$upload_chunk_size_bytes = 2000000;
-$allowed_file_extensions = '';
-$allowed_upload_extensions = '';
-
-; --- KEAMANAN IP ---
-
-$ip_ruleset = 'OFF';
-$ip_silent = true;
-$ip_whitelist = array('127.0.0.1', '::1');
-$ip_blacklist = array('0.0.0.0', '::');
-
-; --- EDITOR & VIEWER ---
-
-$use_highlightjs = true;
-$highlightjs_style = 'vs';
-$edit_files = true;
-$online_viewer = 'google';
-
-; --- LAIN-LAIN ---
-
-$favicon_path = '';
-$exclude_items = array();
-$iconv_input_encoding = 'UTF-8';
-$report_errors = false;
-```
-
 ---
 
 🧪 Troubleshooting
@@ -371,28 +243,22 @@ File manager blank Root path salah Cek $root_path = $_SERVER['DOCUMENT_ROOT'].
 Archive gagal ZipArchive / PharData nggak ada Install ekstensi zip, atau gunakan PHP dengan phar aktif.
 Token invalid Session expired / CSRF mismatch Refresh halaman, login ulang.
 Config override nggak jalan config.php nggak readable / salah path Pastikan config.php di direktori sama, permission readable.
-config.php kebaca publik File di document root Pindah ke luar root, sesuaikan $config_file, atau proteksi via .htaccess.
 
 ---
 
 🔒 Catatan Keamanan
 
 · Ganti kredensial default sebelum deploy ke publik.
-· Aktifkan HTTPS — token CSRF dan session rawan sniffing di HTTP.
-· Batasi akses via IP whitelist ($ip_ruleset = 'AND') kalau memungkinkan.
-· Jangan expose file manager di direktori publik tanpa proteksi tambahan (misal .htaccess basic auth).
+· Aktifkan HTTPS (token CSRF dan session rawan sniffing di HTTP).
+· Batasi akses via IP whitelist ($ip_ruleset = 'AND').
+· Jangan expose file manager di direktori publik tanpa proteksi tambahan.
 · Backup file penting sebelum pakai fitur delete/move massal.
-· Log akses — pertimbangkan tambah logging sendiri untuk audit.
-· Fitur http.firewall=none di .ovhconfig mematikan WAF — pahami risikonya.
-· Proteksi config.php — kalau terpaksa di document root, tambahkan .htaccess:
+· Log akses (pertimbangkan tambah logging sendiri untuk audit).
+· Proteksi config.php via .htaccess:
   ```apache
   <Files "config.php">
       Require all denied
   </Files>
-  ```
-  Atau pindah ke luar root dan sesuaikan:
-  ```php
-  $config_file = '/path/di/luar/root/config.php';
   ```
 
 ---
@@ -404,9 +270,6 @@ v1.0 (E.L.V Edition) — Rilis Perdana
 · Fork dari Tiny File Manager V2.6.
 · UI/UX total: Tactical HUD Login, Deep Dark Theme, grid Cyberpunk.
 · Built-in Web Terminal dengan CSRF protection.
-· Optimasi .ovhconfig untuk OVH (WAF bypass, limit naik).
-· CVE Intelligence Hunter (bot Telegram).
-· Smart Message Splitter untuk pesan panjang.
 · Chunked upload 5GB.
 · Multi-format archive (zip/tar).
 · Ace.js + Highlight.js editor.
@@ -417,9 +280,8 @@ Roadmap (v1.1+)
 
 ☐ Multi-user role granular.
 ☐ Integrasi database untuk audit log.
-☐ Dark/Light theme toggle di UI (sekarang hardcoded dark).
+☐ Dark/Light theme toggle di UI.
 ☐ API endpoint untuk integrasi eksternal.
-☐ Dukungan SFTP/FTP remote.
 
 ---
 
@@ -435,33 +297,6 @@ Roadmap (v1.1+)
 
 Didistribusikan di bawah Lisensi MIT. Lihat file LICENSE untuk informasi lebih lanjut. Base project mengikuti lisensi asli dari pembuat Tiny File Manager.
 
-```text
-MIT License
-
-Copyright (c) 2024 HxN
-Copyright (c) 2019-2024 CCP Programmers (Tiny File Manager base)
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-```
-
-Simpan sebagai LICENSE (tanpa ekstensi) di root direktori.
-
 ---
 
 ⚠️ Disclaimer
@@ -476,28 +311,3 @@ Pengembang (HxN) tidak bertanggung jawab atas penyalahgunaan tools ini untuk akt
   <i>Love Peace</i>
 </div>
 ```
-
----
-
-Isi lengkap script di atas:
-
-1. SVG marquee (animateTransform, dua <g>, smooth loop)
-2. Logo + 4 badge shields.io
-3. Judul + metadata (firmware, developer, mode, base)
-4. Daftar Isi (15 anchor)
-5. Komunitas & Kontak
-6. Kredensial Default + cara ganti password
-7. Fitur Unggulan (11 baris tabel)
-8. Persyaratan Sistem
-9. Struktur Direktori (6 file)
-10. Panduan Instalasi (5 langkah)
-11. Konfigurasi .ovhconfig + tabel penjelasan
-12. Web Terminal + snippet kode + peringatan
-13. External Config Override + mekanisme + contoh config.php + config-sample.txt penuh
-14. Troubleshooting (9 baris tabel)
-15. Catatan Keamanan (8 poin + snippet .htaccess)
-16. Changelog (v1.0 + roadmap)
-17. Kredit
-18. Lisensi (MIT penuh di dalam README + instruksi simpan LICENSE)
-19. Disclaimer
-20. Footer
