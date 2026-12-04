@@ -1,9 +1,8 @@
-```markdown
 <div align="center">
-  <img src="https://unexsisted-market.vercel.app/TinyElvmanager.png" alt="TinyElvmanager Logo" width="300">
+  <img src="https://unexsisted-market.vercel.app/TinyElvmanager.png" alt="TinyElvmanager Logo" width="250">
   <br><br>
 
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 60" width="100%" style="max-width:800px; background-color:#050510; border-top:2px solid #ff00ff; border-bottom:2px solid #ff00ff; overflow:hidden; display:block;">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 40" width="100%" style="max-width:600px; background-color:#050510; border-top:2px solid #ff00ff; border-bottom:2px solid #ff00ff; overflow:hidden; display:block;">
     <defs>
       <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="0%">
         <stop offset="0%"   stop-color="#00ffff"/>
@@ -12,22 +11,16 @@
       </linearGradient>
     </defs>
     <g>
-      <text x="0" y="50%" dominant-baseline="middle"
-            font-family="'Courier New', monospace" font-size="24" font-weight="bold"
-            fill="url(#grad1)" xml:space="preserve">
-        TinyElvmanager v.1.0 ★ TinyElvmanager v.1.0 ★ TinyElvmanager v.1.0 ★ TinyElvmanager v.1.0 ★ TinyElvmanager v.1.0 ★ TinyElvmanager v.1.0 ★
+      <text x="0" y="50%" dominant-baseline="middle" font-family="'Courier New', monospace" font-size="16" font-weight="bold" fill="url(#grad1)" xml:space="preserve">
+        TinyElvmanager v.1.0 ★ TinyElvmanager v.1.0 ★ TinyElvmanager v.1.0 ★
       </text>
-      <animateTransform attributeName="transform" type="translate"
-                        from="0 0" to="-2400 0" dur="20s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="translate" from="0 0" to="-1300 0" dur="15s" repeatCount="indefinite"/>
     </g>
     <g>
-      <text x="2400" y="50%" dominant-baseline="middle"
-            font-family="'Courier New', monospace" font-size="24" font-weight="bold"
-            fill="url(#grad1)" xml:space="preserve">
-        TinyElvmanager v.1.0 ★ TinyElvmanager v.1.0 ★ TinyElvmanager v.1.0 ★ TinyElvmanager v.1.0 ★ TinyElvmanager v.1.0 ★ TinyElvmanager v.1.0 ★
+      <text x="1300" y="50%" dominant-baseline="middle" font-family="'Courier New', monospace" font-size="16" font-weight="bold" fill="url(#grad1)" xml:space="preserve">
+        TinyElvmanager v.1.0 ★ TinyElvmanager v.1.0 ★ TinyElvmanager v.1.0 ★
       </text>
-      <animateTransform attributeName="transform" type="translate"
-                        from="0 0" to="-2400 0" dur="20s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="translate" from="0 0" to="-1300 0" dur="15s" repeatCount="indefinite"/>
     </g>
   </svg>
 
@@ -36,7 +29,6 @@
   ![Version](https://img.shields.io/badge/version-1.0-ff00ff?style=for-the-badge&labelColor=050510)
   ![PHP](https://img.shields.io/badge/PHP-7.4%20--%208.1-00ffff?style=for-the-badge&labelColor=050510)
   ![License](https://img.shields.io/badge/license-MIT-ff00ff?style=for-the-badge&labelColor=050510)
-  ![Mode](https://img.shields.io/badge/mode-unrestricted-00ffff?style=for-the-badge&labelColor=050510)
 
   <br><br>
 </div>
@@ -52,14 +44,16 @@ TinyElvmanager adalah fork kustom dari Tiny File Manager yang telah dirombak tot
 
 ---
 
-## 📑 Daftar Isi
+<details>
+<summary><b>📑 Klik untuk Buka Daftar Isi</b></summary>
+<br>
 
 - [Komunitas & Kontak](#-komunitas--kontak)
 - [Kredensial Default](#-kredensial-default)
 - [Fitur Unggulan](#-fitur-unggulan)
-- [Persyaratan Sistem](#️-persyaratan-sistem-requirements)
+- [Persyaratan Sistem](#-persyaratan-sistem-requirements)
 - [Struktur Direktori](#-struktur-direktori)
-- [Panduan Instalasi](#️-panduan-instalasi)
+- [Panduan Instalasi](#-panduan-instalasi)
 - [Konfigurasi .ovhconfig](#-konfigurasi-ovhconfig)
 - [Web Terminal](#-web-terminal)
 - [External Config Override](#-external-config-override)
@@ -68,17 +62,19 @@ TinyElvmanager adalah fork kustom dari Tiny File Manager yang telah dirombak tot
 - [Changelog](#-changelog)
 - [Kredit](#-kredit-credits)
 - [Lisensi](#-lisensi)
-- [Disclaimer](#️-disclaimer)
+- [Disclaimer](#-disclaimer)
+
+</details>
 
 ---
 
-## 🗣️ Komunitas & Kontak
+## 👤 Komunitas & Kontak
 
 Gabung dan diskusikan seputar CVE, Exploit, dan Web Shell bersama komunitas:
 
-- 👤 **Developer:** [@HxNoname](https://t.me/HxNoname)
-- 📢 **Channel Telegram:** [@NonameOfficial999](https://t.me/NonameOfficial999)
-- 💬 **Grup Sharing CVE:** [@allaboutcve](https://t.me/allaboutcve)
+- **Developer:** [@HxNoname](https://t.me/HxNoname)
+- **Channel Telegram:** [@NonameOfficial999](https://t.me/NonameOfficial999)
+- **Grup Sharing CVE:** [@allaboutcve](https://t.me/allaboutcve)
 
 ---
 
@@ -86,13 +82,18 @@ Gabung dan diskusikan seputar CVE, Exploit, dan Web Shell bersama komunitas:
 
 Akses sistem file manager menggunakan kredensial bawaan berikut:
 
-| Role  | Username | Password    | Akses                              |
-| :---- | :------- | :---------- | :--------------------------------- |
-| Admin | `admin`  | `admin@123` | Full Access (Read/Write/Execute)   |
-| User  | `user`   | `12345`     | Read-Only                          |
+**1. Admin (Full Access)**
+- **Username:** `admin`
+- **Password:** `admin@123`
+- **Akses:** Read/Write/Execute
+
+**2. User (Read-Only)**
+- **Username:** `user`
+- **Password:** `12345`
+- **Akses:** Read-Only
 
 > ⚠️ **PENTING:** Segera ubah password default setelah login pertama kali!  
-> 🔗 Ubah Password Hash di Sini: https://tinyfilemanager.github.io/docs/pwd.html
+> 🔗 Ubah Password Hash di Sini: [https://tinyfilemanager.github.io/docs/pwd.html](https://tinyfilemanager.github.io/docs/pwd.html)
 
 ### Cara Mengganti Password
 
