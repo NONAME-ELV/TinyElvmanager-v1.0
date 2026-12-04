@@ -376,7 +376,7 @@ if ($use_auth) {
             </form>
             <div class="hud-footer">
                 <div>v1.0.0</div>
-                <div>AES-256</div>
+                <div>H3K × ELV</div>
                 <div style="color:#ff00ff; font-weight:bold;">SECURE</div>
             </div>
             <div class="hud-bottom-bar">
