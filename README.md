@@ -132,7 +132,6 @@ Struktur file utama yang dibutuhkan untuk menjalankan sistem ini:
  ┣ 📜 config.php           # Override config (opsional, copy dari sample)
 ```
 
----
 
 ⚙️ Panduan Instalasi
 
@@ -309,4 +308,3 @@ Pengembang (HxN) tidak bertanggung jawab atas penyalahgunaan tools ini untuk akt
   <b>E.L.V ULTIMATE v.1.0 // BUILD WITH ❤️ BY HxN</b><br>
   <i>Love Peace</i>
 </div>
-```
