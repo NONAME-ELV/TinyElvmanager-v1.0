@@ -1,10 +1,3 @@
-HxN
-Selamat datang kembali King
-
-Nih, full utuh. Satu script. Dari SVG marquee, badge, README lengkap, sampai LICENSE + config-sample + config.php di dalamnya. Nggak ada yang dipotong. Copy-paste langsung jadi.
-
----
-
 ```markdown
 <div align="center">
   <img src="https://unexsisted-market.vercel.app/TinyElvmanager.png" alt="TinyElvmanager Logo" width="300">
