@@ -305,6 +305,7 @@ Pengembang (HxN) tidak bertanggung jawab atas penyalahgunaan tools ini untuk akt
 
 <br>
 <div align="center">
-  <b>E.L.V ULTIMATE v.1.0 // BUILD WITH ❤️ BY HxN</b><br>
-  <i>Love Peace</i>
+  <b>E.L.V Firmware // BUILD WITH 💜 BY HxN</b><br>
+<div align="center">
+  <b>Love Peace</b>
 </div>
