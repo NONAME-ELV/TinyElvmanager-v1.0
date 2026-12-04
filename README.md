@@ -1,36 +1,19 @@
 <div align="center">
-  <img src="https://unexsisted-market.vercel.app/TinyElvmanager.png" alt="TinyElvmanager Logo" width="250">
+  <img src="https://unexsisted-market.vercel.app/TinyElvmanager.png" alt="TinyElvmanager Logo" width="300">
   <br><br>
 
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 40" width="100%" style="max-width:600px; background-color:#050510; border-top:2px solid #ff00ff; border-bottom:2px solid #ff00ff; overflow:hidden; display:block;">
-    <defs>
-      <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="0%">
-        <stop offset="0%"   stop-color="#00ffff"/>
-        <stop offset="50%"  stop-color="#ff00ff"/>
-        <stop offset="100%" stop-color="#00ffff"/>
-      </linearGradient>
-    </defs>
-    <g>
-      <text x="0" y="50%" dominant-baseline="middle" font-family="'Courier New', monospace" font-size="16" font-weight="bold" fill="url(#grad1)" xml:space="preserve">
-        TinyElvmanager v.1.0 ★ TinyElvmanager v.1.0 ★ TinyElvmanager v.1.0 ★
-      </text>
-      <animateTransform attributeName="transform" type="translate" from="0 0" to="-1300 0" dur="15s" repeatCount="indefinite"/>
-    </g>
-    <g>
-      <text x="1300" y="50%" dominant-baseline="middle" font-family="'Courier New', monospace" font-size="16" font-weight="bold" fill="url(#grad1)" xml:space="preserve">
-        TinyElvmanager v.1.0 ★ TinyElvmanager v.1.0 ★ TinyElvmanager v.1.0 ★
-      </text>
-      <animateTransform attributeName="transform" type="translate" from="0 0" to="-1300 0" dur="15s" repeatCount="indefinite"/>
-    </g>
-  </svg>
+  <p align="center">
+    <img src="https://readme-typing-svg.demolab.com?font=Consolas&weight=900&size=32&duration=3000&pause=1000&color=FF00FF&center=true&vCenter=true&width=700&height=80&lines=TinyElvmanager+v1.0;E.L.V+Edition+-+Web+Shell;ROOT+ACCESS+GRANTED" alt="Typing SVG">
+  </p>
+
+  <p align="center">
+    <img src="https://img.shields.io/badge/VERSION-1.0-ff00ff?style=for-the-badge&labelColor=050510">
+    <img src="https://img.shields.io/badge/PHP-7.4%20--%208.1-00ffff?style=for-the-badge&labelColor=050510">
+    <img src="https://img.shields.io/badge/LICENSE-MIT-ff00ff?style=for-the-badge&labelColor=050510">
+    <img src="https://img.shields.io/badge/MODE-UNRESTRICTED-00ffff?style=for-the-badge&labelColor=050510">
+  </p>
 
   <br>
-
-  ![Version](https://img.shields.io/badge/version-1.0-ff00ff?style=for-the-badge&labelColor=050510)
-  ![PHP](https://img.shields.io/badge/PHP-7.4%20--%208.1-00ffff?style=for-the-badge&labelColor=050510)
-  ![License](https://img.shields.io/badge/license-MIT-ff00ff?style=for-the-badge&labelColor=050510)
-
-  <br><br>
 </div>
 
 # ⚡ TinyElvmanager v.1.0 (E.L.V Edition)
