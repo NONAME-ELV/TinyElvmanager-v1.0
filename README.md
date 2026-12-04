@@ -3,7 +3,7 @@
   <br><br>
 
   <p align="center">
-    <img src="https://readme-typing-svg.demolab.com?font=Consolas&weight=900&size=32&duration=3000&pause=1000&color=FF00FF&center=true&vCenter=true&width=700&height=80&lines=TinyElvmanager+v1.0;E.L.V+Edition+-+Web+Shell;Justru+Yang+Bener+Jago+Gak+Berisik" alt="Typing SVG">
+    <img src="https://readme-typing-svg.demolab.com?font=Consolas&weight=900&size=32&duration=3000&pause=1000&color=00FFFF&center=true&vCenter=true&width=700&height=80&lines=TinyElvmanager+v1.0;HxN+%26+ELV;Justru+Yang+Bener+Jago+Gak+Berisik" alt="Typing SVG">
   </p>
 
   <p align="center">
