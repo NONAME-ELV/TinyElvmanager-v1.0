@@ -356,13 +356,12 @@ if ($use_auth) {
                 <div class="hud-title" style="color:#00ffff; font-size:10px; font-weight:bold; letter-spacing:1px;">TinyElvmanager v1.0</div>
                 <div class="hud-status" style="color:#00ffff; font-size:9px;">+ ONLINE</div>
             </div>
-            
-            <!-- LOGO MURNI TEKS CSS (TRANSPARAN & GLOW) -->
             <div class="hud-logo">
-                <div class="hud-cyber-logo">TinyElvmanager</div>
+                <div class="hud-logo-frame">
+                    <img src="https://unexsisted-market.vercel.app/TinyElvmanager.png" alt="TinyElvmanager" class="hud-logo-img">
+                </div>
                 <div class="hud-logo-sub">TACTICAL FILE SYSTEM</div>
             </div>
-
             <form method="post" action="" autocomplete="off" class="hud-form">
                 <div class="hud-input-group">
                     <label>ACCESS KEY (USERNAME)</label>
@@ -3949,7 +3948,7 @@ function fm_show_header_login()
         </style>
     
     <style id="hxn-cyberpunk">
-    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Share+Tech+Mono&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
     
     html, body { 
         background-color: #030008 !important; 
@@ -3962,7 +3961,7 @@ function fm_show_header_login()
         font-family: 'Share Tech Mono', 'Courier New', monospace !important; 
     }
 
-    /* HEADER TEXT FILE MANAGER */
+    /* PERBAIKAN HEADER TEXT */
     .h1, .h2, .h3, .h4, .h5, .h6, h1, h2, h3, h4, h5, h6,
     .header-title, .app-title, .navbar-brand, .title {
         color: #00ffff !important;
@@ -3971,46 +3970,85 @@ function fm_show_header_login()
     }
     .header i, .navbar i, .app-title i { color: #00ffff !important; text-shadow: 0 0 10px rgba(0,255,255,0.8) !important; }
 
-    /* LOGIN WRAPPER */
+    /* LOGIN WRAPPER (DIPERKECIL BIAR NGGAK KEPOTONG) */
     .hxn-login-wrapper { display:flex; align-items:center; justify-content:center; min-height:100vh; width:100%; padding:16px; box-sizing:border-box; }
     
-    /* KOTAK HUD (POLOS, TANPA BORDER ANEH) */
+    /* KOTAK HUD BENTUK CHAMFERED RECTANGLE (SESUAI REFERENSI) */
     .tactical-hud {
-        background-color:#050510; width:100%; max-width:340px;
-        box-shadow:0 10px 30px rgba(0,0,0,0.8), 0 0 15px rgba(0,255,255,0.1);
+        background-color:#050510; width:100%; max-width:340px; /* Dikecilin biar aman */
+        /* Bentuk potongan sudut 16px */
+        clip-path: polygon(
+            16px 0, calc(100% - 16px) 0, 100% 16px, 
+            100% calc(100% - 16px), calc(100% - 16px) 100%, 
+            16px 100%, 0 calc(100% - 16px), 0 16px
+        );
         position:relative; z-index:10; box-sizing:border-box;
-        border-radius: 4px;
-        overflow: hidden; /* Biar rapi */
+        padding: 2px; /* Ketebalan border luar */
+    }
+    
+    /* Border Gradasi Nyala di Belakang */
+    .tactical-hud::before {
+        content: ""; position: absolute; inset: 0;
+        background: linear-gradient(135deg, #00ffff, #ff00ff);
+        z-index: -1;
+        clip-path: polygon(
+            16px 0, calc(100% - 16px) 0, 100% 16px, 
+            100% calc(100% - 16px), calc(100% - 16px) 100%, 
+            16px 100%, 0 calc(100% - 16px), 0 16px
+        );
+    }
+    
+    /* Warna Solid Dalam */
+    .tactical-hud::after {
+        content: ""; position: absolute; inset: 2px;
+        background: #050510;
+        z-index: -1;
+        clip-path: polygon(
+            14px 0, calc(100% - 14px) 0, 100% 14px, 
+            100% calc(100% - 14px), calc(100% - 14px) 100%, 
+            14px 100%, 0 calc(100% - 14px), 0 14px
+        );
     }
 
-    .hud-header { display:flex; justify-content:space-between; align-items:center; padding:8px 12px; border-bottom:1px solid rgba(0,255,255,0.2); background:#0a001a; }
+    .hud-header { display:flex; justify-content:space-between; align-items:center; padding:8px 12px; border-bottom:1px solid rgba(0,255,255,0.2); background:transparent; }
     .hud-dots span { display:inline-block; width:6px; height:6px; border-radius:50%; margin-right:3px; }
     
-    /* ============================================
-       LOGO TEKS CYBERPUNK (TANPA GAMBAR)
-       ============================================ */
-    .hud-logo { text-align:center; padding: 35px 16px; border-bottom: 1px solid rgba(0,255,255,0.2); }
+    /* FRAME LOGO BENTUK HEXAGONAL RECTANGLE */
+    .hud-logo { text-align:center; padding: 20px 12px; border-bottom: 1px solid rgba(0,255,255,0.2); }
     
-    .hud-cyber-logo {
-        font-family: 'Orbitron', sans-serif;
-        font-size: 32px;
-        font-weight: 900;
-        text-transform: uppercase;
-        letter-spacing: 2px;
-        font-style: italic;
-        /* Gradasi warna teks */
-        background: linear-gradient(90deg, #00ffff, #ff00ff);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        /* Efek Glow Nyala */
-        filter: drop-shadow(0 0 8px rgba(0,255,255,0.8)) drop-shadow(0 0 15px rgba(255,0,255,0.6));
-        margin: 0;
-        line-height: 1.1;
+    .hud-logo-frame {
+        display: block; 
+        width: 100%;
+        max-width: 260px;
+        margin: 0 auto;
+        padding: 3px; /* Ketebalan border gambar */
+        /* Potong sudut frame 12px */
+        clip-path: polygon(
+            12px 0, calc(100% - 12px) 0, 100% 12px, 
+            100% calc(100% - 12px), calc(100% - 12px) 100%, 
+            12px 100%, 0 calc(100% - 12px), 0 12px
+        );
+        /* Gradasi Cyan ke Magenta */
+        background: linear-gradient(135deg, #00ffff 0%, #ff00ff 100%);
+        box-shadow: 0 0 15px rgba(0,255,255,0.6), 0 0 25px rgba(255,0,255,0.4);
     }
     
-    .hud-logo-sub { color:#00ffff; font-size:9px; letter-spacing:3px; margin-top:15px; text-shadow:0 0 6px rgba(0,255,255,0.6); }
+    .hud-logo-img {
+        width: 100%; 
+        height: auto; 
+        display: block; 
+        border: none !important;
+        background-color: #050510 !important;
+        /* Potong sudut gambar 10px biar ngikutin frame */
+        clip-path: polygon(
+            10px 0, calc(100% - 10px) 0, 100% 10px, 
+            100% calc(100% - 10px), calc(100% - 10px) 100%, 
+            10px 100%, 0 calc(100% - 10px), 0 10px
+        );
+    }
+    .hud-logo-sub { color:#00ffff; font-size:9px; letter-spacing:3px; margin-top:12px; text-shadow:0 0 6px rgba(0,255,255,0.6); }
     
-    .hud-form { padding:20px 16px; box-sizing:border-box; }
+    .hud-form { padding:16px 14px; box-sizing:border-box; }
     .hud-input-group { margin-bottom:14px; text-align:left; }
     .hud-input-group label { font-size:9px; color:#00ffff; margin-bottom:4px; display:block; letter-spacing:1px; }
     .hud-input {
@@ -4841,7 +4879,7 @@ function fm_show_header_login()
         <?php endif; ?>
     
     <style id="hxn-cyberpunk">
-    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Share+Tech+Mono&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
     
     html, body { 
         background-color: #030008 !important; 
@@ -4854,7 +4892,7 @@ function fm_show_header_login()
         font-family: 'Share Tech Mono', 'Courier New', monospace !important; 
     }
 
-    /* HEADER TEXT FILE MANAGER */
+    /* PERBAIKAN HEADER TEXT */
     .h1, .h2, .h3, .h4, .h5, .h6, h1, h2, h3, h4, h5, h6,
     .header-title, .app-title, .navbar-brand, .title {
         color: #00ffff !important;
@@ -4863,46 +4901,85 @@ function fm_show_header_login()
     }
     .header i, .navbar i, .app-title i { color: #00ffff !important; text-shadow: 0 0 10px rgba(0,255,255,0.8) !important; }
 
-    /* LOGIN WRAPPER */
+    /* LOGIN WRAPPER (DIPERKECIL BIAR NGGAK KEPOTONG) */
     .hxn-login-wrapper { display:flex; align-items:center; justify-content:center; min-height:100vh; width:100%; padding:16px; box-sizing:border-box; }
     
-    /* KOTAK HUD (POLOS, TANPA BORDER ANEH) */
+    /* KOTAK HUD BENTUK CHAMFERED RECTANGLE (SESUAI REFERENSI) */
     .tactical-hud {
-        background-color:#050510; width:100%; max-width:340px;
-        box-shadow:0 10px 30px rgba(0,0,0,0.8), 0 0 15px rgba(0,255,255,0.1);
+        background-color:#050510; width:100%; max-width:340px; /* Dikecilin biar aman */
+        /* Bentuk potongan sudut 16px */
+        clip-path: polygon(
+            16px 0, calc(100% - 16px) 0, 100% 16px, 
+            100% calc(100% - 16px), calc(100% - 16px) 100%, 
+            16px 100%, 0 calc(100% - 16px), 0 16px
+        );
         position:relative; z-index:10; box-sizing:border-box;
-        border-radius: 4px;
-        overflow: hidden; /* Biar rapi */
+        padding: 2px; /* Ketebalan border luar */
+    }
+    
+    /* Border Gradasi Nyala di Belakang */
+    .tactical-hud::before {
+        content: ""; position: absolute; inset: 0;
+        background: linear-gradient(135deg, #00ffff, #ff00ff);
+        z-index: -1;
+        clip-path: polygon(
+            16px 0, calc(100% - 16px) 0, 100% 16px, 
+            100% calc(100% - 16px), calc(100% - 16px) 100%, 
+            16px 100%, 0 calc(100% - 16px), 0 16px
+        );
+    }
+    
+    /* Warna Solid Dalam */
+    .tactical-hud::after {
+        content: ""; position: absolute; inset: 2px;
+        background: #050510;
+        z-index: -1;
+        clip-path: polygon(
+            14px 0, calc(100% - 14px) 0, 100% 14px, 
+            100% calc(100% - 14px), calc(100% - 14px) 100%, 
+            14px 100%, 0 calc(100% - 14px), 0 14px
+        );
     }
 
-    .hud-header { display:flex; justify-content:space-between; align-items:center; padding:8px 12px; border-bottom:1px solid rgba(0,255,255,0.2); background:#0a001a; }
+    .hud-header { display:flex; justify-content:space-between; align-items:center; padding:8px 12px; border-bottom:1px solid rgba(0,255,255,0.2); background:transparent; }
     .hud-dots span { display:inline-block; width:6px; height:6px; border-radius:50%; margin-right:3px; }
     
-    /* ============================================
-       LOGO TEKS CYBERPUNK (TANPA GAMBAR)
-       ============================================ */
-    .hud-logo { text-align:center; padding: 35px 16px; border-bottom: 1px solid rgba(0,255,255,0.2); }
+    /* FRAME LOGO BENTUK HEXAGONAL RECTANGLE */
+    .hud-logo { text-align:center; padding: 20px 12px; border-bottom: 1px solid rgba(0,255,255,0.2); }
     
-    .hud-cyber-logo {
-        font-family: 'Orbitron', sans-serif;
-        font-size: 32px;
-        font-weight: 900;
-        text-transform: uppercase;
-        letter-spacing: 2px;
-        font-style: italic;
-        /* Gradasi warna teks */
-        background: linear-gradient(90deg, #00ffff, #ff00ff);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        /* Efek Glow Nyala */
-        filter: drop-shadow(0 0 8px rgba(0,255,255,0.8)) drop-shadow(0 0 15px rgba(255,0,255,0.6));
-        margin: 0;
-        line-height: 1.1;
+    .hud-logo-frame {
+        display: block; 
+        width: 100%;
+        max-width: 260px;
+        margin: 0 auto;
+        padding: 3px; /* Ketebalan border gambar */
+        /* Potong sudut frame 12px */
+        clip-path: polygon(
+            12px 0, calc(100% - 12px) 0, 100% 12px, 
+            100% calc(100% - 12px), calc(100% - 12px) 100%, 
+            12px 100%, 0 calc(100% - 12px), 0 12px
+        );
+        /* Gradasi Cyan ke Magenta */
+        background: linear-gradient(135deg, #00ffff 0%, #ff00ff 100%);
+        box-shadow: 0 0 15px rgba(0,255,255,0.6), 0 0 25px rgba(255,0,255,0.4);
     }
     
-    .hud-logo-sub { color:#00ffff; font-size:9px; letter-spacing:3px; margin-top:15px; text-shadow:0 0 6px rgba(0,255,255,0.6); }
+    .hud-logo-img {
+        width: 100%; 
+        height: auto; 
+        display: block; 
+        border: none !important;
+        background-color: #050510 !important;
+        /* Potong sudut gambar 10px biar ngikutin frame */
+        clip-path: polygon(
+            10px 0, calc(100% - 10px) 0, 100% 10px, 
+            100% calc(100% - 10px), calc(100% - 10px) 100%, 
+            10px 100%, 0 calc(100% - 10px), 0 10px
+        );
+    }
+    .hud-logo-sub { color:#00ffff; font-size:9px; letter-spacing:3px; margin-top:12px; text-shadow:0 0 6px rgba(0,255,255,0.6); }
     
-    .hud-form { padding:20px 16px; box-sizing:border-box; }
+    .hud-form { padding:16px 14px; box-sizing:border-box; }
     .hud-input-group { margin-bottom:14px; text-align:left; }
     .hud-input-group label { font-size:9px; color:#00ffff; margin-bottom:4px; display:block; letter-spacing:1px; }
     .hud-input {
